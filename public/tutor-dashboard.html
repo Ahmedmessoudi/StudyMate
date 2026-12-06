@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace tuteur — StudyMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div id="tutor-switch-banner" class="card mb-6" style="display:none;background:var(--color-primary-light);border-color:#C7D2FE;"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 id="dash-title">Espace tuteur</h1>
+          <p class="text-muted mt-1" id="dash-subtitle">Suis tes revenus nets (80 %), tes séances et tes conseils d'amélioration.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2 card" style="padding:10px 14px;cursor:pointer;">
+            <input type="checkbox" id="toggle-available-now">
+            <span class="text-sm" style="font-weight:600">Disponible maintenant (&lt; 10 min)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- KPI tuteur -->
+      <div id="tutor-kpi-grid" class="grid grid-4 mb-6"></div>
+
+      <div class="grid grid-2 gap-6 mb-6">
+        <!-- Séances à venir & demandes -->
+        <section class="card">
+          <h2 style="font-size:20px;" class="mb-4">Séances et demandes</h2>
+          <div id="tutor-sessions-list" class="grid gap-3"></div>
+        </section>
+
+        <!-- Bloc 4 : Conseils pour le tuteur -->
+        <section class="card">
+          <h2 style="font-size:20px;" class="mb-2">Conseils pour toi</h2>
+          <p class="text-sm text-muted mb-4">Recommandations basées sur tes critères de notation et la demande étudiante.</p>
+          <div id="tutor-tips-list" class="grid gap-3"></div>
+        </section>
+      </div>
+
+      <div class="grid grid-2 gap-6">
+        <!-- Gestion des disponibilités -->
+        <section class="card">
+          <div class="flex items-center justify-between mb-3">
+            <h2 style="font-size:20px;">Créneaux hebdomadaires</h2>
+            <button type="button" id="save-availability-btn" class="btn btn-primary btn-sm">Enregistrer</button>
+          </div>
+          <p class="text-sm text-muted mb-4">Coche les plages où tu peux donner des séances de 30 à 60 min.</p>
+          <div id="availability-grid" class="grid gap-2"></div>
+        </section>
+
+        <!-- Notes par matière et derniers avis -->
+        <section class="card">
+          <h2 style="font-size:20px;" class="mb-4">Notes par matière &amp; derniers avis</h2>
+          <div id="tutor-subject-ratings" class="grid gap-2 mb-4"></div>
+          <div id="tutor-recent-reviews" class="grid gap-2"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/pages/tutor-dashboard.js"></script>
+</body>
+</html>

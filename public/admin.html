@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicateurs clés (Fondateurs) — StudyMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
+        <div>
+          <span class="badge badge-primary mb-2">Vue Fondateurs · Lean Canvas</span>
+          <h1>Indicateurs clés StudyMate</h1>
+          <p class="text-muted mt-1">Suivi temps réel des 3 objectifs à 3 mois et du seuil de rentabilité (~60 clients / 200 séances).</p>
+        </div>
+        <span id="baseline-badge" class="badge badge-accent"></span>
+      </div>
+
+      <!-- 3 jauges Lean Canvas -->
+      <div id="lean-gauges" class="grid grid-3 mb-6"></div>
+
+      <!-- Revenus & Rentabilité -->
+      <div id="finance-kpis" class="grid grid-3 mb-6"></div>
+
+      <!-- Graphiques Chart.js -->
+      <div class="grid grid-2 gap-6">
+        <div class="card">
+          <h3 class="mb-4">Séances par semaine (6 dernières semaines)</h3>
+          <div style="position:relative;height:260px;">
+            <canvas id="weekly-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="mb-4">Répartition des séances par catégorie</h3>
+          <div style="position:relative;height:260px;display:flex;justify-content:center;">
+            <canvas id="category-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>

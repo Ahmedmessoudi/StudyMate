@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salle de séance — StudyMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body class="call-page">
+  <header id="site-header"></header>
+
+  <main class="container" style="padding-top:16px;padding-bottom:32px;">
+    <!-- Barre supérieure salle -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="call-state-badge" class="badge badge-primary">Chargement...</span>
+        <h1 id="call-title" style="font-size:22px;line-height:28px;color:#FFFFFF;">Salle de séance</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="session-timer" class="timer-badge" aria-live="polite">
+          <span>⏱</span>
+          <span id="timer-display">00:00</span>
+        </div>
+        <button type="button" id="end-session-btn" class="btn btn-danger btn-sm" style="display:none;">
+          Terminer la séance
+        </button>
+      </div>
+    </div>
+
+    <div id="timer-alert" class="mb-4" style="display:none;padding:10px 14px;border-radius:8px;background:#7C2D12;color:#FFEDD5;font-size:14px;font-weight:600;">
+      Il reste moins de 5 minutes avant la fin de la séance. Pense à conclure les points clés !
+    </div>
+
+    <div id="call-access-gate" class="card" style="display:none;color:var(--color-text);margin-bottom:16px;"></div>
+
+    <div id="call-workspace" class="call-layout" style="display:none;">
+      <!-- Zone vidéo ou rendez-vous présentiel -->
+      <section class="call-video-stage">
+        <div id="online-stage" style="display:none;flex:1;flex-direction:column;">
+          <div id="prejoin-panel" style="padding:48px 24px;text-align:center;margin:auto;max-width:460px;">
+            <span class="badge badge-accent mb-3">Salle sécurisée StudyMate</span>
+            <h2 style="color:#FFFFFF;font-size:24px;">Prêt à démarrer ton cours ?</h2>
+            <p class="text-sm mt-2" style="color:#94A3B8;" id="room-code-label"></p>
+            <button type="button" id="join-call-btn" class="btn btn-accent btn-lg mt-6">
+              Rejoindre l'appel vidéo
+            </button>
+          </div>
+          <div id="jitsi-container" style="width:100%;height:520px;display:none;"></div>
+          <div id="jitsi-fallback" style="display:none;padding:32px;text-align:center;color:#CBD5E1;"></div>
+        </div>
+
+        <div id="inperson-stage" style="display:none;padding:32px;color:#F8FAFC;">
+          <span class="badge badge-accent mb-3">Séance en présentiel</span>
+          <h2 style="color:#FFFFFF;">Point de rendez-vous</h2>
+          <p class="text-sm mt-2" style="color:#94A3B8;">
+            Pas d'appel vidéo nécessaire : retrouve ton binôme au lieu convenu et utilise le minuteur + le bloc-notes partagé.
+          </p>
+          <div class="form-group mt-6" style="max-width:460px;">
+            <label for="meeting-place-input" class="form-label" style="color:#E2E8F0;">Lieu de rendez-vous</label>
+            <div class="flex gap-2">
+              <input type="text" id="meeting-place-input" class="form-control" style="color:var(--color-text);" placeholder="Ex. Bibliothèque FST, table 4...">
+              <button type="button" id="save-place-btn" class="btn btn-accent btn-sm">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panneau latéral clair -->
+      <aside class="call-side-panel">
+        <div>
+          <h3 style="font-size:16px;">Infos séance</h3>
+          <div id="session-info-box" class="grid gap-2 text-sm mt-2"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--color-border);padding-top:12px;">
+          <div class="flex items-center justify-between mb-2">
+            <label for="shared-notes" style="font-weight:700;font-size:15px;">Bloc-notes partagé</label>
+            <span id="notes-sync-status" class="text-xs text-muted">Synchronisé</span>
+          </div>
+          <textarea id="shared-notes" class="form-control" rows="11" placeholder="Écris ici les formules, exercices ou remarques partagées en direct avec ton binôme..."></textarea>
+          <p class="text-xs text-muted mt-2">Sauvegarde automatique + rafraîchissement toutes les 5 secondes.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://meet.jit.si/external_api.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/pages/call.js"></script>
+</body>
+</html>

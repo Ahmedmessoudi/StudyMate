@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classements des tuteurs — StudyMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
+        <div>
+          <h1>Classements par catégorie et matière</h1>
+          <p class="text-muted mt-2">
+            Triés par <strong>moyenne bayésienne</strong> (seuil m = 5) pour valoriser la régularité et éviter qu'un tuteur à 1 seul avis passe devant les plus confirmés.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <select id="rank-category" class="form-control" style="width:auto;" aria-label="Filtrer par catégorie"></select>
+          <select id="rank-subject" class="form-control" style="width:auto;" aria-label="Filtrer par matière"></select>
+        </div>
+      </div>
+
+      <!-- Tableau classement filtrable -->
+      <div class="card mb-8" style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;text-align:left;">
+          <thead>
+            <tr style="border-bottom:1px solid var(--color-border);font-size:13px;color:var(--color-text-secondary);">
+              <th style="padding:12px 8px;">Rang</th>
+              <th style="padding:12px 8px;">Tuteur</th>
+              <th style="padding:12px 8px;">Note ajustée</th>
+              <th style="padding:12px 8px;">Note brute</th>
+              <th style="padding:12px 8px;">Avis</th>
+              <th style="padding:12px 8px;">Tarif</th>
+              <th style="padding:12px 8px;"></th>
+            </tr>
+          </thead>
+          <tbody id="rankings-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Bloc 2 : Meilleurs de la catégorie -->
+      <section>
+        <div class="mb-4">
+          <h2>Meilleurs de chaque catégorie (Top 3)</h2>
+          <p class="text-sm text-muted">Les 3 tuteurs les mieux notés dans chaque filière selon la note ajustée.</p>
+        </div>
+        <div id="best-by-category" class="grid grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/pages/rankings.js"></script>
+</body>
+</html>

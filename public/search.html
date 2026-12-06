@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trouver un tuteur — StudyMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="mb-6">
+        <h1>Trouver un tuteur qualifié</h1>
+        <p class="text-muted mt-2">Choisis ta matière, ton niveau et ton créneau pour voir les meilleurs profils classés
+          par score de matching.</p>
+      </div>
+
+      <!-- Formulaire de recherche -->
+      <form id="search-form" class="card mb-6" novalidate>
+        <div class="grid grid-4 gap-4">
+          <div class="form-group">
+            <label for="filter-category" class="form-label">Catégorie</label>
+            <select id="filter-category" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="filter-subject" class="form-label">Matière</label>
+            <select id="filter-subject" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label for="filter-level" class="form-label">Niveau</label>
+            <select id="filter-level" class="form-control">
+              <option value="L1">Licence 1 (L1)</option>
+              <option value="L2" selected>Licence 2 (L2)</option>
+              <option value="L3">Licence 3 (L3)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-mode" class="form-label">Format</label>
+            <select id="filter-mode" class="form-control">
+              <option value="online" selected>En ligne (appel vidéo)</option>
+              <option value="in_person">En présentiel</option>
+              <option value="">Les deux</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-4 pt-4"
+          style="border-top:1px solid var(--color-border);padding-top:16px;">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="form-label">Créneau :</span>
+            <label class="flex items-center gap-2 text-sm" style="cursor:pointer;">
+              <input type="radio" name="slot" value="now" checked>
+              <span>Maintenant (&lt; 10 min)</span>
+            </label>
+            <label class="flex items-center gap-2 text-sm" style="cursor:pointer;">
+              <input type="radio" name="slot" value="custom">
+              <span>Date et heure précises</span>
+            </label>
+            <input type="datetime-local" id="filter-datetime" class="form-control" style="width:auto;display:none;"
+              aria-label="Date et heure souhaitées">
+          </div>
+          <button type="submit" class="btn btn-primary">Actualiser le matching</button>
+        </div>
+      </form>
+
+      <!-- Résultats -->
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+        <h2 id="results-title" style="font-size:20px;">Tuteurs disponibles</h2>
+        <span id="results-count" class="text-sm text-muted"></span>
+      </div>
+      <div id="tutors-results" class="grid grid-auto"></div>
+
+      <!-- Bloc 1 : Recommandés pour vous -->
+      <section class="mt-8" style="padding-top:24px;border-top:1px solid var(--color-border);">
+        <div class="mb-4">
+          <h2>Recommandés pour toi</h2>
+          <p class="text-sm text-muted">Sélection personnalisée selon ton historique, tes notes passées et les
+            disponibilités en direct.</p>
+        </div>
+        <div id="recommended-list" class="grid grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/js/pages/search.js"></script>
+</body>
+
+</html>
